@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guinea Shop - Produits Automobiles</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="security.js"></script>
+    <script src="app.js"></script>
+    <script src="products.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="logo">Guinea Shop</div>
+            <div class="search-bar">
+                <input type="text" placeholder="Rechercher des produits...">
+                <button><i class="bi bi-search"></i></button>
+            </div>
+            <div class="header-icons">
+                <a href="#" id="profile-icon"><i class="bi bi-person"></i></a>
+                <a href="#"><i class="bi bi-heart"></i></a>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Accueil</a></li>
+                <li><a href="#">Produit</a></li>
+                <li><a href="#">Produit Manufacturée</a></li>
+                <li><a href="#">Promo</a></li>
+                <li>
+                    <a href="#" id="sell-product-link">Vendre un Produit <span class="product-count"></span></a>
+                    <input id="top-admin-code" type="password" placeholder="Code admin" title="Code admin (si vous êtes admin)" style="margin-left:8px;padding:6px;border-radius:4px;border:1px solid #ddd;">
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="mobile-view-banner" aria-hidden="true">Vue Mobile: balayez pour naviguer</div>
+
+    <div class="banner">
+        <div class="banner-content">
+            <h1>Meilleur qualité en guinée</h1>
+            <button>Découvrir</button>
+        </div>
+    </div>
+
+    <section class="categories">
+        <h2>Nos Catégories</h2>
+        <div class="category-container">
+            <div class="category">
+                <div class="category-image produit_seul"></div>
+                <h3>Produit</h3>
+            </div>
+            <div class="category">
+                <div class="category-image manufacturee_seul"></div>
+                <h3>Produit Manufacturée</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="trending">
+        <h2>Produits Populaires</h2>
+        <div class="product-grid" id="product-container">
+            <!-- Products will be dynamically added here -->
+        </div>
+    </section>
+
+    <section class="app-download">
+        <div class="app-content">
+        </div>
+        <div class="app-image">
+            <svg width="250" height="500" viewBox="0 0 250 500">
+                <rect x="30" y="20" width="190" height="380" rx="20" fill="#333" />
+                <rect x="40" y="60" width="170" height="300" fill="#fff" />
+                <circle cx="125" cy="400" r="15" fill="#555" />
+                <rect x="85" y="35" width="80" height="10" rx="5" fill="#222" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-tabs">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="register">Register</button>
+            </div>
+            <div id="login-tab" class="tab-content active">
+                <h2>Login to Your Account</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <div class="form-group remember-me">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Remember me</label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn-submit">Login</button>
+                </form>
+            </div>
+            <div id="register-tab" class="tab-content">
+                <h2>Create a New Account</h2>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm-password">Confirm Password</label>
+                        <input type="password" id="register-confirm-password" required>
+                    </div>
+                    <div class="form-group terms">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the <a href="#">Terms & Conditions</a></label>
+                    </div>
+                    <button type="submit" class="btn-submit">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Submission Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Vendre un Produit</h2>
+            <div class="my-products-header">
+                <p>Mes Produits: <span id="my-product-count">0</span></p>
+            </div>
+            <div class="modal-tabs">
+                <button class="tab-btn active" data-tab="new-product">Nouveau Produit</button>
+                <button class="tab-btn" data-tab="my-products">Mes Produits</button>
+            </div>
+            <div id="new-product-tab" class="tab-content active">
+                <form id="product-form">
+                    <div class="form-group">
+                        <label for="product-title">Nom du Produit</label>
+                        <input type="text" id="product-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-description">Description</label>
+                        <textarea id="product-description" rows="4" required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="product-category">Catégorie</label>
+                            <select id="product-category" required>
+                                <option value="">Sélectionner une catégorie</option>
+                                <option value="produit_seul">Produit</option>
+                                <option value="manufacturee_seul">Produit Manufacturée</option>
+                            </select>
+                        </div>
+                        <div class="form-group half">
+                            <label for="product-quantity">Nombre de Produits</label>
+                            <input type="number" id="product-quantity" min="1" value="1" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="product-price">Prix (GNF)</label>
+                            <input type="number" id="product-price" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-group half">
+                            <label for="product-original-price">Prix Original (GNF)</label>
+                            <input type="number" id="product-original-price" step="0.01" min="0">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-image">Image du Produit</label>
+                        <input type="file" id="product-image" accept="image/*">
+                        <div id="image-preview">L'aperçu sera affiché ici</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="admin-code">Code Admin (optionnel, secret)</label>
+                        <input type="password" id="admin-code" placeholder="Entrez le code admin pour autoriser la publication" autocomplete="new-password">
+                    </div>
+                    <button type="submit" class="btn-submit">Publier le Produit</button>
+                </form>
+            </div>
+            <div id="my-products-tab" class="tab-content">
+                <div id="my-products-list">
+                    <!-- Products will be listed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Guinea Shop. Tous droits réservés.</p>
+            <div class="payment-icons">
+                <a href="https://www.facebook.com/share/19vKiwi7Vt/" target="_blank" rel="noopener" class="facebook-link" style="margin-left:12px;color:inherit;"><i class="bi bi-facebook"></i> Facebook</a>
+                <a href="https://www.instagram.com/guineashop2025?igsh=MXNqaXFzb3Rya2hvZQ==" target="_blank" rel="noopener" class="instagram-link" style="margin-left:12px;color:inherit;"><i class="bi bi-instagram"></i> Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="mobile-nav">
+        <a href="#" class="mobile-nav-item active">
+            <i class="bi bi-house"></i>
+            <span>Accueil</span>
+        </a>
+        <a href="#" class="mobile-nav-item">
+            <i class="bi bi-grid"></i>
+            <span>Catégories</span>
+        </a>
+        <a href="#" class="mobile-nav-item">
+            <i class="bi bi-heart"></i>
+            <span>Favoris</span>
+        </a>
+        <a href="#" class="mobile-nav-item">
+            <i class="bi bi-cart"></i>
+            <span>Panier</span>
+        </a>
+        <a href="#" class="mobile-nav-item">
+            <i class="bi bi-person"></i>
+            <span>Compte</span>
+        </a>
+    </div>
+</body>
+</html>
